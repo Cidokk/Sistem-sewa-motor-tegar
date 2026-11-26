@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoRent Owner — Sistem Rental Motor</title>
+  <meta name="description" content="Dashboard owner untuk mengelola armada, penyewaan, konfirmasi pembayaran, overtime, cashflow dan leaderboard motor rental." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Soft ambient backdrop -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+        </div>
+        <div>
+          <div class="brand-name" id="brandName">MotoRent</div>
+          <div class="brand-sub">Owner Panel</div>
+        </div>
+        <button class="icon-btn sm only-mobile" style="margin-left:auto" data-action="toggle-sidebar" aria-label="Tutup menu"><span data-icon="x"></span></button>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="nav-label">Menu Utama</div>
+        <a href="#dashboard" class="nav-item" data-route="dashboard"><span data-icon="dashboard"></span>Dashboard</a>
+        <a href="#motor" class="nav-item" data-route="motor"><span data-icon="bike"></span>Armada Motor</a>
+        <a href="#sewa" class="nav-item" data-route="sewa"><span data-icon="calendarPlus"></span>Penyewaan<em class="nav-badge" id="badgeSewa"></em></a>
+        <a href="#riwayat" class="nav-item" data-route="riwayat"><span data-icon="history"></span>Riwayat Sewa</a>
+        <div class="nav-label">Laporan</div>
+        <a href="#cashflow" class="nav-item" data-route="cashflow"><span data-icon="wallet"></span>Cashflow & Omset</a>
+        <a href="#leaderboard" class="nav-item" data-route="leaderboard"><span data-icon="trophy"></span>Leaderboard</a>
+        <div class="nav-label">Sistem</div>
+        <a href="#pengaturan" class="nav-item" data-route="pengaturan"><span data-icon="settings"></span>Pengaturan</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="owner-card">
+          <div class="avatar" id="ownerAvatar">O</div>
+          <div class="owner-meta">
+            <b id="ownerName">Owner</b>
+            <span>Pemilik Usaha</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" data-action="toggle-sidebar"></div>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn only-tablet" data-action="toggle-sidebar" aria-label="Menu"><span data-icon="menu"></span></button>
+        <div class="page-heading">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSub">Ringkasan bisnis rental</p>
+        </div>
+        <div class="topbar-right">
+          <div class="clock hide-md" id="clock"></div>
+          <a href="#sewa" class="icon-btn bell" aria-label="Notifikasi"><span data-icon="bell"></span><em class="dot" id="bellDot"></em></a>
+          <button class="btn primary" data-action="new-rental"><span data-icon="plus"></span><span class="hide-sm">Sewa Baru</span></button>
+        </div>
+      </header>
+
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi cepat">
+    <a href="#dashboard" class="bnav-item" data-route="dashboard"><span data-icon="dashboard"></span><span>Beranda</span></a>
+    <a href="#motor" class="bnav-item" data-route="motor"><span data-icon="bike"></span><span>Motor</span></a>
+    <a href="#sewa" class="bnav-item" data-route="sewa"><span data-icon="calendarPlus"></span><span>Sewa</span><em class="bnav-dot" id="bnavDot"></em></a>
+    <a href="#riwayat" class="bnav-item" data-route="riwayat"><span data-icon="history"></span><span>Riwayat</span></a>
+    <a href="#cashflow" class="bnav-item" data-route="cashflow"><span data-icon="wallet"></span><span>Cashflow</span></a>
+  </nav>
+
+  <div id="toasts" class="toasts"></div>
+  <div id="tooltip" class="tooltip"></div>
+  <input type="file" id="importFile" accept="application/json" hidden />
+  <input type="file" id="qrisFile" accept="image/*" hidden />
+
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
